@@ -14,9 +14,6 @@ import gregtech.client.renderer.ICubeRenderer;
 import gregtech.client.renderer.texture.Textures;
 import gregtech.client.utils.TooltipHelper;
 import gregtech.common.ConfigHolder;
-import gregtech.common.blocks.BlockFireboxCasing;
-import gregtech.common.blocks.BlockMetalCasing;
-import gregtech.common.blocks.MetaBlocks;
 
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
@@ -51,29 +48,17 @@ public class MetaTileEntitySteamOven extends RecipeMapSteamMultiblockController 
     @Override
     protected BlockPattern createStructurePattern() {
         return FactoryBlockPattern.start()
-                .aisle("XXX", "CCC", "#C#")
-                .aisle("XXX", "C#C", "#C#")
-                .aisle("XXX", "CSC", "#C#")
+                .aisle("CCC", "CXC", "#T#")
+                .aisle("BCB", "X#X", "T#T")
+                .aisle("CCC", "CSC", "#T#")
                 .where('S', selfPredicate())
-                .where('X', states(getFireboxState())
-                        .or(autoAbilities(true, false, false, false, false).setMinGlobalLimited(1)
-                                .setMaxGlobalLimited(3)))
-                .where('C', states(getCasingState()).setMinGlobalLimited(6)
-                        .or(autoAbilities(false, false, true, true, false)))
+                .where('X', states(SteamMachineStates.getFireboxState()))
+                .where('B',states(SteamMachineStates.getPipeState()))
+                .where('C', states(SteamMachineStates.getCasingState()).setMinGlobalLimited(6)
+                        .or(autoAbilities(true, false, true, true, false)))
+                .where('T',states(SteamMachineStates.getGearboxState()))
                 .where('#', any())
                 .build();
-    }
-
-    public IBlockState getCasingState() {
-        return ConfigHolder.machines.steelSteamMultiblocks ?
-                MetaBlocks.METAL_CASING.getState(BlockMetalCasing.MetalCasingType.STEEL_SOLID) :
-                MetaBlocks.METAL_CASING.getState(BlockMetalCasing.MetalCasingType.BRONZE_BRICKS);
-    }
-
-    public IBlockState getFireboxState() {
-        return ConfigHolder.machines.steelSteamMultiblocks ?
-                MetaBlocks.BOILER_FIREBOX_CASING.getState(BlockFireboxCasing.FireboxCasingType.STEEL_FIREBOX) :
-                MetaBlocks.BOILER_FIREBOX_CASING.getState(BlockFireboxCasing.FireboxCasingType.BRONZE_FIREBOX);
     }
 
     private boolean isFireboxPart(IMultiblockPart sourcePart) {
