@@ -187,19 +187,22 @@ public class MetaTileEntityLargeBoiler extends MultiblockWithDisplayBase impleme
     }
 
     @Override
-    protected BlockPattern createStructurePattern() {
+    protected @NotNull BlockPattern createStructurePattern() {
         return FactoryBlockPattern.start()
-                .aisle("XXX", "CCC", "CCC", "CCC")
-                .aisle("XXX", "CPC", "CPC", "CCC")
-                .aisle("XXX", "CSC", "CCC", "CCC")
+                .aisle("XXXXX", "CCCCC", "#CCC#", "###C#","###C#","###C#")
+                .aisle("XXXXX", "CAAAC", "PCCAP", "PPCAC","##CAC","##CCC")
+                .aisle("XXXXX", "CCSCC", "#CCC#", "###C#","###C#","###C#")
                 .where('S', selfPredicate())
                 .where('P', states(boilerType.pipeState))
-                .where('X', states(boilerType.fireboxState).setMinGlobalLimited(4)
-                        .or(abilities(MultiblockAbility.IMPORT_FLUIDS).setMinGlobalLimited(1))
-                        .or(abilities(MultiblockAbility.IMPORT_ITEMS).setMaxGlobalLimited(1))
-                        .or(autoAbilities())) // muffler, maintenance
+                .where('X', states(boilerType.fireboxState).setMinGlobalLimited(5)
+                        .or(abilities(MultiblockAbility.IMPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(1))
+                        .or(abilities(MultiblockAbility.IMPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1)))
                 .where('C', states(boilerType.casingState).setMinGlobalLimited(20)
-                        .or(abilities(MultiblockAbility.EXPORT_FLUIDS).setMinGlobalLimited(1)))
+                        .or(abilities(MultiblockAbility.EXPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(1))
+                        .or(autoAbilities()) // muffler, maintenance
+                )
+                .where('A',air())
+                .where('#',any())
                 .build();
     }
 

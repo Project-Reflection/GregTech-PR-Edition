@@ -62,6 +62,7 @@ public class MetaTileEntitySteamGrinder extends RecipeMapSteamMultiblockControll
                 .where('F',frames(SteamMachineStates.getFrameMaterial()))
                 .where('Y',states(SteamMachineStates.getGearboxState()))
                 .where('#', any())
+                .where('A', air())
                 .build();
     }
 

@@ -62,7 +62,8 @@ public class MetaTileEntitySteamOven extends RecipeMapSteamMultiblockController 
     }
 
     private boolean isFireboxPart(IMultiblockPart sourcePart) {
-        return isStructureFormed() && (((MetaTileEntity) sourcePart).getPos().getY() < getPos().getY());
+        //return isStructureFormed() && (((MetaTileEntity) sourcePart).getPos().getY() < getPos().getY());
+        return false;
     }
 
     @SideOnly(Side.CLIENT)

@@ -78,8 +78,7 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
     protected boolean hasPerfectOC = false;
 
     /**
-     * DO NOT use the parallelLimit field directly, EVER
-     * use {@link AbstractRecipeLogic#setParallelLimit(int)} instead
+     * DO NOT use the parallelLimit field directly, EVER use {@link AbstractRecipeLogic#setParallelLimit(int)} instead
      */
     private int parallelLimit = 1;
 
@@ -211,8 +210,7 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
     /**
      * DO NOT use the recipeMap field directly, EVER
      * <p>
-     * This can be null due to Processing Array logic.
-     * Normally this should never be null.
+     * This can be null due to Processing Array logic. Normally this should never be null.
      *
      * @return the current RecipeMap of the logic
      */
@@ -360,8 +358,7 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
     }
 
     /**
-     * Force the workable to search for new recipes.
-     * This can be performance intensive. Use sparingly.
+     * Force the workable to search for new recipes. This can be performance intensive. Use sparingly.
      */
     public void forceRecipeRecheck() {
         this.previousRecipe = null;
@@ -516,7 +513,7 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
 
     /**
      * Set the parallel limit
-     * 
+     *
      * @param amount the amount to set
      */
     public void setParallelLimit(int amount) {
@@ -524,13 +521,12 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
     }
 
     /**
-     * Sets an EU/t discount to apply to a machine when running recipes.<br>
-     * This does NOT affect recipe lookup voltage, even if the discount drops it to a lower voltage tier.<br>
-     * This discount is applied pre-parallel/pre-overclock.
+     * Sets an EU/t discount to apply to a machine when running recipes.<br> This does NOT affect recipe lookup voltage,
+     * even if the discount drops it to a lower voltage tier.<br> This discount is applied pre-parallel/pre-overclock.
      *
-     * @param discount The discount, must be greater than 0 and less than 1.
-     *                 If discount == 0.75, then the recipe will only require 75% of the listed power to run.
-     *                 If discount is > 1, then the recipe will require more than the listed power to run.
+     * @param discount The discount, must be greater than 0 and less than 1. If discount == 0.75, then the recipe will
+     *                 only require 75% of the listed power to run. If discount is > 1, then the recipe will require
+     *                 more than the listed power to run.
      *                 <strong>Be careful as this may not always be possible within the EU/t maximums of the machine!
      *                 </strong>
      */
@@ -550,12 +546,11 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
     }
 
     /**
-     * Sets a speed multiplier to apply to a machine when running recipes.<br>
-     * This discount is applied pre-parallel/pre-overclock.
+     * Sets a speed multiplier to apply to a machine when running recipes.<br> This discount is applied
+     * pre-parallel/pre-overclock.
      *
-     * @param bonus The bonus, must be greater than 0.
-     *              If bonus == 0.2, then the recipe will be 20% of the normal duration.
-     *              If bonus is > 1, then the recipe will be slower than the normal duration.
+     * @param bonus The bonus, must be greater than 0. If bonus == 0.2, then the recipe will be 20% of the normal
+     *              duration. If bonus is > 1, then the recipe will be slower than the normal duration.
      */
     public void setSpeedBonus(double bonus) {
         if (bonus <= 0) {
@@ -578,6 +573,19 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
     @Override
     @NotNull
     public ParallelLogicType getParallelLogicType() {
+        int outputLimit = metaTileEntity.getItemOutputLimit();
+        if (outputLimit < 0) {
+            outputLimit = recipeMap != null ? recipeMap.getMaxOutputs() : 0;
+        }
+        int fluidOutputLimit = metaTileEntity.getFluidOutputLimit();
+        if (fluidOutputLimit < 0) {
+            fluidOutputLimit = recipeMap != null ? recipeMap.getMaxFluidOutputs() : 0;
+        }
+        int inputLimit = recipeMap != null ? recipeMap.getMaxInputs() : 0;
+        int fluidInputLimit = recipeMap != null ? recipeMap.getMaxFluidInputs() : 0;
+        if (outputLimit == 1 && fluidOutputLimit == 0 && inputLimit == 1 && fluidInputLimit == 0) {
+            return ParallelLogicType.APPEND_ITEMS;
+        }
         return ParallelLogicType.MULTIPLY;
     }
 
@@ -598,7 +606,7 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
 
     /**
      * Find a recipe using inputs
-     * 
+     *
      * @param maxVoltage  the maximum voltage the recipe can have
      * @param inputs      the item inputs used to search for the recipe
      * @param fluidInputs the fluid inputs used to search for the recipe
@@ -635,17 +643,16 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
 
     /**
      * Determines if the provided recipe is possible to run from the provided inventory, or if there is anything
-     * preventing
-     * the Recipe from being completed.
+     * preventing the Recipe from being completed.
      * <p>
      * Will consume the inputs of the Recipe if it is possible to run.
      *
      * @param recipe          - The Recipe that will be consumed from the inputs and ran in the machine
-     * @param importInventory - The inventory that the recipe should be consumed from.
-     *                        Used mainly for Distinct bus implementation for multiblocks to specify
-     *                        a specific bus, or for addons to use external inventories.
-     * @param importFluids    - The tanks that the recipe should be consumed from
-     *                        Used currently in addons to use external tanks.
+     * @param importInventory - The inventory that the recipe should be consumed from. Used mainly for Distinct bus
+     *                        implementation for multiblocks to specify a specific bus, or for addons to use external
+     *                        inventories.
+     * @param importFluids    - The tanks that the recipe should be consumed from Used currently in addons to use
+     *                        external tanks.
      * @return - true if the recipe is successful, false if the recipe is not successful
      */
     protected boolean setupAndConsumeRecipeInputs(@NotNull Recipe recipe,
@@ -687,15 +694,13 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
 
     /**
      * Determines if the provided recipe is possible to run from the provided inventory, or if there is anything
-     * preventing
-     * the Recipe from being completed.
+     * preventing the Recipe from being completed.
      * <p>
      * Will consume the inputs of the Recipe if it is possible to run.
      *
      * @param recipe          - The Recipe that will be consumed from the inputs and ran in the machine
-     * @param importInventory - The inventory that the recipe should be consumed from.
-     *                        Used mainly for Distinct bus implementation for multiblocks to specify
-     *                        a specific bus
+     * @param importInventory - The inventory that the recipe should be consumed from. Used mainly for Distinct bus
+     *                        implementation for multiblocks to specify a specific bus
      * @return - true if the recipe is successful, false if the recipe is not successful
      */
     protected boolean setupAndConsumeRecipeInputs(@NotNull Recipe recipe,
@@ -725,8 +730,8 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
     }
 
     /**
-     * Method for modifying the overclock results, such as for Multiblock coil bonuses.
-     * Is always called, even if no overclocks are performed.
+     * Method for modifying the overclock results, such as for Multiblock coil bonuses. Is always called, even if no
+     * overclocks are performed.
      *
      * @param overclockResults The overclocked recipe EUt and duration, in format [EUt, duration]
      * @param storage          the RecipePropertyStorage of the recipe being processed
@@ -746,8 +751,8 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
     }
 
     /**
-     * Determines the maximum number of overclocks that can be performed for a recipe.
-     * Then performs overclocking on the Recipe.
+     * Determines the maximum number of overclocks that can be performed for a recipe. Then performs overclocking on the
+     * Recipe.
      *
      * @param recipe the recipe to overclock
      * @return an int array of {OverclockedEUt, OverclockedDuration}
@@ -785,8 +790,8 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
     }
 
     /**
-     * Perform changes to the recipe EUt, duration, and OC count before overclocking.
-     * Is always called, even if no overclocks are to be performed.
+     * Perform changes to the recipe EUt, duration, and OC count before overclocking. Is always called, even if no
+     * overclocks are to be performed.
      *
      * @param values  an array of [recipeEUt, recipeDuration, numberOfOCs]
      * @param storage the RecipePropertyStorage of the recipe being processed
@@ -794,9 +799,8 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
     protected void modifyOverclockPre(@NotNull int[] values, @NotNull IRecipePropertyStorage storage) {}
 
     /**
-     * Calls the desired overclocking logic to be run for the recipe.
-     * Performs the actual overclocking on the provided recipe.
-     * Override this to call custom overclocking mechanics
+     * Calls the desired overclocking logic to be run for the recipe. Performs the actual overclocking on the provided
+     * recipe. Override this to call custom overclocking mechanics
      *
      * @param propertyStorage the recipe's property storage
      * @param recipeEUt       the EUt of the recipe
@@ -843,10 +847,9 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
     }
 
     /**
-     * Creates an array of Voltage Names that the machine/multiblock can overclock to.
-     * Since this is for use with the customizable overclock button, all tiers up to
-     * {@link AbstractRecipeLogic#getMaxVoltage()}
-     * are allowed, since the button is initialized to this value.
+     * Creates an array of Voltage Names that the machine/multiblock can overclock to. Since this is for use with the
+     * customizable overclock button, all tiers up to {@link AbstractRecipeLogic#getMaxVoltage()} are allowed, since the
+     * button is initialized to this value.
      *
      * @return a String array of the voltage names allowed to be used for overclocking
      */
@@ -1022,11 +1025,11 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
     }
 
     /**
-     * Sets the maximum voltage that the machine is allowed to overclock to.
-     * If the passed tier is ULV, overclocking for this machine is disabled.
+     * Sets the maximum voltage that the machine is allowed to overclock to. If the passed tier is ULV, overclocking for
+     * this machine is disabled.
      *
-     * @param overclockVoltage The maximum voltage that the machine can overclock to. This must correspond to a
-     *                         voltage tier in <B>GTValues.V</>
+     * @param overclockVoltage The maximum voltage that the machine can overclock to. This must correspond to a voltage
+     *                         tier in <B>GTValues.V</>
      */
     public void setMaximumOverclockVoltage(final long overclockVoltage) {
         this.overclockVoltage = overclockVoltage;
@@ -1058,9 +1061,9 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
     }
 
     /**
-     * Sets the maximum Tier that the machine/multiblock is allowed to overclock to.
-     * This is used for the Overclock button in Machine GUIs.
-     * This is needed as CycleButtonWidget requires an Int Supplier, without making an Enum of tiers.
+     * Sets the maximum Tier that the machine/multiblock is allowed to overclock to. This is used for the Overclock
+     * button in Machine GUIs. This is needed as CycleButtonWidget requires an Int Supplier, without making an Enum of
+     * tiers.
      *
      * @param tier The maximum tier the multiblock/machine can overclock to
      */
