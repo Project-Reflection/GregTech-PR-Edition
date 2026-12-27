@@ -8,18 +8,12 @@ import gregtech.api.metatileentity.multiblock.RecipeMapSteamMultiblockController
 import gregtech.api.pattern.BlockPattern;
 import gregtech.api.pattern.FactoryBlockPattern;
 import gregtech.api.recipes.RecipeMaps;
-import gregtech.api.unification.material.Material;
-import gregtech.api.unification.material.Materials;
 import gregtech.client.particle.VanillaParticleEffects;
 import gregtech.client.renderer.ICubeRenderer;
 import gregtech.client.renderer.texture.Textures;
 import gregtech.client.utils.TooltipHelper;
 import gregtech.common.ConfigHolder;
-import gregtech.common.blocks.BlockMetalCasing;
-import gregtech.common.blocks.BlockTurbineCasing;
-import gregtech.common.blocks.MetaBlocks;
 
-import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumParticleTypes;
@@ -54,19 +48,17 @@ public class MetaTileEntitySteamGrinder extends RecipeMapSteamMultiblockControll
     @Override
     protected @NotNull BlockPattern createStructurePattern() {
         return FactoryBlockPattern.start()
-                .aisle("XXX", "FXF", "FXF","#X#")
-                .aisle("XXX", "XAX", "XAX","XYX")
-                .aisle("XXX", "FSF", "FXF","#X#")
+                .aisle("XXX", "FXF", "FXF", "#X#")
+                .aisle("XXX", "XAX", "XAX", "XYX")
+                .aisle("XXX", "FSF", "FXF", "#X#")
                 .where('S', selfPredicate())
                 .where('X', states(SteamMachineStates.getCasingState()).setMinGlobalLimited(14).or(autoAbilities()))
-                .where('F',frames(SteamMachineStates.getFrameMaterial()))
-                .where('Y',states(SteamMachineStates.getGearboxState()))
+                .where('F', frames(SteamMachineStates.getFrameMaterial()))
+                .where('Y', states(SteamMachineStates.getGearboxState()))
                 .where('#', any())
                 .where('A', air())
                 .build();
     }
-
-
 
     @SideOnly(Side.CLIENT)
     @Override

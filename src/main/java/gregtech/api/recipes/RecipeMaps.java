@@ -1323,16 +1323,18 @@ public class RecipeMaps {
                     .allowEmptyOutput();
 
     @ZenProperty
-    public static final RecipeMap<PrimitiveRecipeBuilder> SOLID_BOILER_FUELS=new RecipeMap<>("solid_boiler",1,1,0,0,new PrimitiveRecipeBuilder(),false)
-            .setSlotOverlay(false, false, true, GuiTextures.FURNACE_OVERLAY_2)
-            .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, MoveType.HORIZONTAL)
-            .setSound(GTSoundEvents.BOILER)
-            .allowEmptyOutput();
+    public static final RecipeMap<PrimitiveRecipeBuilder> SOLID_BOILER_FUELS = new RecipeMap<>("solid_boiler", 1, 1, 0,
+            0, new PrimitiveRecipeBuilder(), false)
+                    .setSlotOverlay(false, false, true, GuiTextures.FURNACE_OVERLAY_2)
+                    .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, MoveType.HORIZONTAL)
+                    .setSound(GTSoundEvents.BOILER)
+                    .allowEmptyOutput();
 
     @ZenProperty
-    public static final RecipeMap<PrimitiveRecipeBuilder> FLUID_BOILER_FUELS=new RecipeMap<>("fluid_boiler",0,0,1,0,new PrimitiveRecipeBuilder(),false)
-            .setSlotOverlay(false, true, true, GuiTextures.FURNACE_OVERLAY_2)
-            .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, MoveType.HORIZONTAL)
-            .setSound(GTSoundEvents.BOILER)
-            .allowEmptyOutput();;
+    public static final RecipeMap<PrimitiveRecipeBuilder> FLUID_BOILER_FUELS = new RecipeMap<>("fluid_boiler", 0, 0, 1,
+            0, new PrimitiveRecipeBuilder(), false)
+                    .setSlotOverlay(false, true, true, GuiTextures.FURNACE_OVERLAY_2)
+                    .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, MoveType.HORIZONTAL)
+                    .setSound(GTSoundEvents.BOILER)
+                    .allowEmptyOutput();;
 }

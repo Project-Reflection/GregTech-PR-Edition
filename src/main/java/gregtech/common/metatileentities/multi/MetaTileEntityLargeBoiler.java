@@ -189,9 +189,9 @@ public class MetaTileEntityLargeBoiler extends MultiblockWithDisplayBase impleme
     @Override
     protected @NotNull BlockPattern createStructurePattern() {
         return FactoryBlockPattern.start()
-                .aisle("XXXXX", "CCCCC", "#CCC#", "###C#","###C#","###C#")
-                .aisle("XXXXX", "CAAAC", "PCCAP", "PPCAC","##CAC","##CCC")
-                .aisle("XXXXX", "CCSCC", "#CCC#", "###C#","###C#","###C#")
+                .aisle("XXXXX", "CCCCC", "#CCC#", "###C#", "###C#", "###C#")
+                .aisle("XXXXX", "CAAAC", "PCCAP", "PPCAC", "##CAC", "##CCC")
+                .aisle("XXXXX", "CCSCC", "#CCC#", "###C#", "###C#", "###C#")
                 .where('S', selfPredicate())
                 .where('P', states(boilerType.pipeState))
                 .where('X', states(boilerType.fireboxState).setMinGlobalLimited(5)
@@ -201,8 +201,8 @@ public class MetaTileEntityLargeBoiler extends MultiblockWithDisplayBase impleme
                         .or(abilities(MultiblockAbility.EXPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(1))
                         .or(autoAbilities()) // muffler, maintenance
                 )
-                .where('A',air())
-                .where('#',any())
+                .where('A', air())
+                .where('#', any())
                 .build();
     }
 

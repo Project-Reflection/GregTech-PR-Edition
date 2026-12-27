@@ -15,7 +15,6 @@ import gregtech.client.renderer.texture.Textures;
 import gregtech.client.utils.TooltipHelper;
 import gregtech.common.ConfigHolder;
 
-import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumParticleTypes;
@@ -53,16 +52,16 @@ public class MetaTileEntitySteamOven extends RecipeMapSteamMultiblockController 
                 .aisle("CCC", "CSC", "#T#")
                 .where('S', selfPredicate())
                 .where('X', states(SteamMachineStates.getFireboxState()))
-                .where('B',states(SteamMachineStates.getPipeState()))
+                .where('B', states(SteamMachineStates.getPipeState()))
                 .where('C', states(SteamMachineStates.getCasingState()).setMinGlobalLimited(6)
                         .or(autoAbilities(true, false, true, true, false)))
-                .where('T',states(SteamMachineStates.getGearboxState()))
+                .where('T', states(SteamMachineStates.getGearboxState()))
                 .where('#', any())
                 .build();
     }
 
     private boolean isFireboxPart(IMultiblockPart sourcePart) {
-        //return isStructureFormed() && (((MetaTileEntity) sourcePart).getPos().getY() < getPos().getY());
+        // return isStructureFormed() && (((MetaTileEntity) sourcePart).getPos().getY() < getPos().getY());
         return false;
     }
 

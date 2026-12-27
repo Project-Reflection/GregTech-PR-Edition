@@ -521,8 +521,10 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
     }
 
     /**
-     * Sets an EU/t discount to apply to a machine when running recipes.<br> This does NOT affect recipe lookup voltage,
-     * even if the discount drops it to a lower voltage tier.<br> This discount is applied pre-parallel/pre-overclock.
+     * Sets an EU/t discount to apply to a machine when running recipes.<br>
+     * This does NOT affect recipe lookup voltage,
+     * even if the discount drops it to a lower voltage tier.<br>
+     * This discount is applied pre-parallel/pre-overclock.
      *
      * @param discount The discount, must be greater than 0 and less than 1. If discount == 0.75, then the recipe will
      *                 only require 75% of the listed power to run. If discount is > 1, then the recipe will require
@@ -546,7 +548,8 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable,
     }
 
     /**
-     * Sets a speed multiplier to apply to a machine when running recipes.<br> This discount is applied
+     * Sets a speed multiplier to apply to a machine when running recipes.<br>
+     * This discount is applied
      * pre-parallel/pre-overclock.
      *
      * @param bonus The bonus, must be greater than 0. If bonus == 0.2, then the recipe will be 20% of the normal

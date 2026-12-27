@@ -7,25 +7,18 @@ import gregtech.api.gui.widgets.ProgressWidget.MoveType;
 import gregtech.api.items.itemhandlers.GTItemStackHandler;
 import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.metatileentity.interfaces.IGregTechTileEntity;
-import gregtech.api.recipes.ModHandler;
 import gregtech.api.recipes.Recipe;
 import gregtech.api.recipes.RecipeMaps;
 import gregtech.client.renderer.texture.Textures;
 
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntityFurnace;
 import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.items.IItemHandlerModifiable;
-
-import org.jetbrains.annotations.NotNull;
-
-import java.util.List;
 
 public class SteamCoalBoiler extends SteamBoiler {
 
-    private static final FluidTankList dummyFluidInputs=new FluidTankList(false);
+    private static final FluidTankList dummyFluidInputs = new FluidTankList(false);
+
     public SteamCoalBoiler(ResourceLocation metaTileEntityId, boolean isHighPressure) {
         super(metaTileEntityId, isHighPressure, Textures.COAL_BOILER_OVERLAY);
     }
@@ -42,29 +35,29 @@ public class SteamCoalBoiler extends SteamBoiler {
 
     @Override
     protected void tryConsumeNewFuel() {
-//        ItemStack fuelInSlot = importItems.extractItem(0, 1, true);
-//        if (fuelInSlot.isEmpty()) return;
-//        // Prevent consuming buckets with burn time
-//        if (FluidUtil.getFluidHandler(fuelInSlot) != null) {
-//            return;
-//        }
-//        int burnTime = TileEntityFurnace.getItemBurnTime(fuelInSlot);
-//        if (burnTime <= 0) return;
-//        importItems.extractItem(0, 1, false);
-//        ItemStack remainderAsh = ModHandler.getBurningFuelRemainder(fuelInSlot);
-//        if (!remainderAsh.isEmpty()) { // we don't care if we can't insert ash - it's chanced anyway
-//            exportItems.insertItem(0, remainderAsh, false);
-//        }
-//        setFuelMaxBurnTime(burnTime);
-        Recipe fuelRecipe= RecipeMaps.SOLID_BOILER_FUELS.findRecipe(32,importItems,dummyFluidInputs);
-        if(fuelRecipe == null){
+        // ItemStack fuelInSlot = importItems.extractItem(0, 1, true);
+        // if (fuelInSlot.isEmpty()) return;
+        // // Prevent consuming buckets with burn time
+        // if (FluidUtil.getFluidHandler(fuelInSlot) != null) {
+        // return;
+        // }
+        // int burnTime = TileEntityFurnace.getItemBurnTime(fuelInSlot);
+        // if (burnTime <= 0) return;
+        // importItems.extractItem(0, 1, false);
+        // ItemStack remainderAsh = ModHandler.getBurningFuelRemainder(fuelInSlot);
+        // if (!remainderAsh.isEmpty()) { // we don't care if we can't insert ash - it's chanced anyway
+        // exportItems.insertItem(0, remainderAsh, false);
+        // }
+        // setFuelMaxBurnTime(burnTime);
+        Recipe fuelRecipe = RecipeMaps.SOLID_BOILER_FUELS.findRecipe(32, importItems, dummyFluidInputs);
+        if (fuelRecipe == null) {
             return;
         }
-        Recipe.trimRecipeOutputs(fuelRecipe,RecipeMaps.SOLID_BOILER_FUELS,1,0);
-        if(fuelRecipe.matches(true,importItems,dummyFluidInputs)){
-            var list=fuelRecipe.getResultItemOutputs(0,isHighPressure?1:0,RecipeMaps.SOLID_BOILER_FUELS);
-            if(!list.isEmpty()){
-                exportItems.insertItem(0,list.get(0),false);
+        Recipe.trimRecipeOutputs(fuelRecipe, RecipeMaps.SOLID_BOILER_FUELS, 1, 0);
+        if (fuelRecipe.matches(true, importItems, dummyFluidInputs)) {
+            var list = fuelRecipe.getResultItemOutputs(0, isHighPressure ? 1 : 0, RecipeMaps.SOLID_BOILER_FUELS);
+            if (!list.isEmpty()) {
+                exportItems.insertItem(0, list.get(0), false);
             }
             setFuelMaxBurnTime(fuelRecipe.getDuration());
         }
@@ -88,16 +81,19 @@ public class SteamCoalBoiler extends SteamBoiler {
     @Override
     public IItemHandlerModifiable createImportItemHandler() {
         return new GTItemStackHandler(this, 1);
-        /*{
-
-            @NotNull
-            @Override
-            public ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
-                if (TileEntityFurnace.getItemBurnTime(stack) <= 0)
-                    return stack;
-                return super.insertItem(slot, stack, simulate);
-            }
-        }*/
+        /*
+         * {
+         * 
+         * @NotNull
+         * 
+         * @Override
+         * public ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
+         * if (TileEntityFurnace.getItemBurnTime(stack) <= 0)
+         * return stack;
+         * return super.insertItem(slot, stack, simulate);
+         * }
+         * }
+         */
     }
 
     @Override

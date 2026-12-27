@@ -7,7 +7,6 @@ import gregtech.api.items.toolitem.ToolHelper;
 import gregtech.api.recipes.recipes.DummyRecipe;
 import gregtech.api.unification.OreDictUnifier;
 import gregtech.api.unification.material.Material;
-import gregtech.api.unification.material.Materials;
 import gregtech.api.unification.material.properties.PropertyKey;
 import gregtech.api.unification.ore.OrePrefix;
 import gregtech.api.unification.stack.ItemMaterialInfo;
@@ -82,14 +81,15 @@ public final class ModHandler {
      * @return the remainder item for a burnt fuel in a boiler
      */
     public static ItemStack getBurningFuelRemainder(ItemStack fuelStack) {
-        Recipe fuelRecipe= RecipeMaps.SOLID_BOILER_FUELS.findRecipe(32,Collections.singletonList(fuelStack),Collections.emptyList());
-        if(fuelRecipe == null){
+        Recipe fuelRecipe = RecipeMaps.SOLID_BOILER_FUELS.findRecipe(32, Collections.singletonList(fuelStack),
+                Collections.emptyList());
+        if (fuelRecipe == null) {
             return ItemStack.EMPTY;
         }
-        Recipe.trimRecipeOutputs(fuelRecipe,RecipeMaps.SOLID_BOILER_FUELS,1,0);
-        if(fuelRecipe.matches(false,Collections.singletonList(fuelStack),Collections.emptyList())){
-            var list=fuelRecipe.getResultItemOutputs(0,0,RecipeMaps.SOLID_BOILER_FUELS);
-            if(!list.isEmpty()){
+        Recipe.trimRecipeOutputs(fuelRecipe, RecipeMaps.SOLID_BOILER_FUELS, 1, 0);
+        if (fuelRecipe.matches(false, Collections.singletonList(fuelStack), Collections.emptyList())) {
+            var list = fuelRecipe.getResultItemOutputs(0, 0, RecipeMaps.SOLID_BOILER_FUELS);
+            if (!list.isEmpty()) {
                 return list.get(0);
             }
         }

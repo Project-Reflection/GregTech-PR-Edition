@@ -4,11 +4,12 @@ import gregtech.api.unification.material.Material;
 import gregtech.api.unification.material.Materials;
 import gregtech.common.ConfigHolder;
 import gregtech.common.blocks.*;
+
 import net.minecraft.block.state.IBlockState;
 
 public class SteamMachineStates {
-    private SteamMachineStates() {
-    }
+
+    private SteamMachineStates() {}
 
     public static IBlockState getCasingState() {
         return ConfigHolder.machines.steelSteamMultiblocks ?
@@ -33,7 +34,8 @@ public class SteamMachineStates {
                 MetaBlocks.TURBINE_CASING.getState(BlockTurbineCasing.TurbineCasingType.STEEL_GEARBOX) :
                 MetaBlocks.TURBINE_CASING.getState(BlockTurbineCasing.TurbineCasingType.BRONZE_GEARBOX);
     }
+
     public static Material getFrameMaterial() {
-        return ConfigHolder.machines.steelSteamMultiblocks? Materials.Steel:Materials.Bronze;
+        return ConfigHolder.machines.steelSteamMultiblocks ? Materials.Steel : Materials.Bronze;
     }
 }

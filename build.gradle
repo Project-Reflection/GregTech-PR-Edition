@@ -37,7 +37,7 @@ plugins {
     id 'com.gtnewhorizons.retrofuturagradle' version '1.+'
     id 'net.darkhax.curseforgegradle' version '1.1.24' apply false
     id 'com.modrinth.minotaur' version '2.8.7' apply false
-    id 'com.diffplug.spotless' version '6.13.0' apply false
+    id 'com.diffplug.spotless' version '8.3.0' apply false
     id 'com.palantir.git-version' version '3.0.0' apply false
     id 'com.github.johnrengelman.shadow' version '8.1.1' apply false
     id 'org.jetbrains.kotlin.jvm' version '1.8.0' apply false
@@ -242,7 +242,7 @@ if (enableSpotless.toBoolean()) {
 
             toggleOffOn()
             importOrderFile(orderFile)
-            removeUnusedImports()
+            removeUnusedImports('cleanthat-javaparser-unnecessaryimport')
             endWithNewline()
             //noinspection GroovyAssignabilityCheck
             eclipse('4.19.0').configFile(formatFile)

@@ -228,7 +228,7 @@ public abstract class SteamBoiler extends MetaTileEntity implements IDataInfoPro
                 currentTemperature -= getCoolDownRate();
                 timeBeforeCoolingDown = getCooldownInterval();
             }
-        } else --timeBeforeCoolingDown;
+        } else--timeBeforeCoolingDown;
     }
 
     protected abstract int getBaseSteamOutput();
