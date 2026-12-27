@@ -66,6 +66,7 @@ public class SteamCoalBoiler extends SteamBoiler {
             if(!list.isEmpty()){
                 exportItems.insertItem(0,list.get(0),false);
             }
+            setFuelMaxBurnTime(fuelRecipe.getDuration());
         }
     }
 

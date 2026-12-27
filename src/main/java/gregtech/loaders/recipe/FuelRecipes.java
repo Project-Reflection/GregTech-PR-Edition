@@ -332,7 +332,19 @@ public class FuelRecipes {
                 .duration(320)
                 .EUt((int) V[EV])
                 .buildAndRegister();
+        registerSolidFuels();
 
+        RecipeMaps.FLUID_BOILER_FUELS.recipeBuilder()
+                .fluidInputs(Lava.getFluid(1))
+                .duration(12)
+                .buildAndRegister();
+        RecipeMaps.FLUID_BOILER_FUELS.recipeBuilder()
+                .fluidInputs(Creosote.getFluid(5))
+                .duration(24)
+                .buildAndRegister();
+
+    }
+    private static void registerSolidFuels(){
         for(Item item: GameRegistry.findRegistry(Item.class)){
             NonNullList<ItemStack> stacks=NonNullList.create();
             CreativeTabs[] tabs=item.getCreativeTabs();
