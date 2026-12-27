@@ -1,6 +1,23 @@
 package gregtech.loaders.recipe;
 
+import gregtech.api.recipes.RecipeMap;
 import gregtech.api.recipes.RecipeMaps;
+
+import gregtech.api.unification.OreDictUnifier;
+import gregtech.api.unification.material.Materials;
+import gregtech.api.unification.ore.OrePrefix;
+import gregtech.api.unification.stack.MaterialStack;
+
+import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntityFurnace;
+import net.minecraft.util.NonNullList;
+import net.minecraftforge.fluids.FluidUtil;
+import net.minecraftforge.fml.common.registry.GameRegistry;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static gregtech.api.GTValues.*;
 import static gregtech.api.unification.material.Materials.*;
@@ -315,5 +332,47 @@ public class FuelRecipes {
                 .duration(320)
                 .EUt((int) V[EV])
                 .buildAndRegister();
+
+        for(Item item: GameRegistry.findRegistry(Item.class)){
+            NonNullList<ItemStack> stacks=NonNullList.create();
+            CreativeTabs[] tabs=item.getCreativeTabs();
+            if(tabs.length == 0){
+                stacks.add(item.getDefaultInstance());
+            }else{
+                for(var tab:tabs){
+                    if(tab != null) {
+                        item.getSubItems(tab, stacks);
+                    }
+                }
+            }
+
+            for(ItemStack stack:stacks){
+                if(!stack.isEmpty() && TileEntityFurnace.isItemFuel(stack)){
+                    if (FluidUtil.getFluidHandler(stack) != null) {
+                        continue;
+                    }
+                    var recipeBuilder=RecipeMaps.SOLID_BOILER_FUELS.recipeBuilder();
+                    recipeBuilder.inputs(stack);
+                    recipeBuilder.duration(TileEntityFurnace.getItemBurnTime(stack) * 12);
+
+                    if (OreDictUnifier.hasOreDictionary(stack, "fuelCoke")) {
+                        recipeBuilder.chancedOutput(OrePrefix.dust, Materials.Ash,5000,0);
+                    } else {
+                        MaterialStack materialStack = OreDictUnifier.getMaterial(stack);
+                        if (materialStack != null)
+                        {
+                            if (materialStack.material == Materials.Charcoal) {
+                                recipeBuilder.chancedOutput(OrePrefix.dust, Materials.Ash,3000,0);
+                            } else if (materialStack.material == Materials.Coal) {
+                                recipeBuilder.chancedOutput(OrePrefix.dust, Materials.DarkAsh,3500,0);
+                            } else if (materialStack.material == Materials.Coke) {
+                                recipeBuilder.chancedOutput(OrePrefix.dust, Materials.Ash,5000,0);
+                            }
+                        }
+                    }
+                    recipeBuilder.buildAndRegister();
+                }
+            }
+        }
     }
 }

@@ -213,22 +213,22 @@ public abstract class SteamBoiler extends MetaTileEntity implements IDataInfoPro
     private void updateCurrentTemperature() {
         if (fuelMaxBurnTime > 0) {
             if (getOffsetTimer() % 12 == 0) {
-                if (fuelBurnTimeLeft % 2 == 0 && currentTemperature < getMaxTemperate())
+                if (fuelBurnTimeLeft % 2 == 0 && currentTemperature < getMaxTemperature())
                     currentTemperature++;
-                fuelBurnTimeLeft -= isHighPressure ? 2 : 1;
-                if (fuelBurnTimeLeft == 0) {
-                    this.fuelMaxBurnTime = 0;
-                    this.timeBeforeCoolingDown = getCooldownInterval();
-                    // boiler has no fuel now, so queue burning state update
-                    this.wasBurningAndNeedsUpdate = true;
-                }
+            }
+            fuelBurnTimeLeft -= isHighPressure ? 2 : 1;
+            if (fuelBurnTimeLeft == 0) {
+                this.fuelMaxBurnTime = 0;
+                this.timeBeforeCoolingDown = getCooldownInterval();
+                // boiler has no fuel now, so queue burning state update
+                this.wasBurningAndNeedsUpdate = true;
             }
         } else if (timeBeforeCoolingDown == 0) {
             if (currentTemperature > 0) {
                 currentTemperature -= getCoolDownRate();
                 timeBeforeCoolingDown = getCooldownInterval();
             }
-        } else--timeBeforeCoolingDown;
+        } else --timeBeforeCoolingDown;
     }
 
     protected abstract int getBaseSteamOutput();
@@ -236,7 +236,7 @@ public abstract class SteamBoiler extends MetaTileEntity implements IDataInfoPro
     /** Returns the current total steam output every 10 ticks. */
     public int getTotalSteamOutput() {
         if (currentTemperature < 100) return 0;
-        return (int) (getBaseSteamOutput() * (currentTemperature / (getMaxTemperate() * 1.0)) / 2);
+        return (int) (getBaseSteamOutput() * (currentTemperature / (getMaxTemperature() * 1.0)) / 2);
     }
 
     public boolean hasWater() {
@@ -298,12 +298,12 @@ public abstract class SteamBoiler extends MetaTileEntity implements IDataInfoPro
 
     protected abstract int getCoolDownRate();
 
-    public int getMaxTemperate() {
+    public int getMaxTemperature() {
         return isHighPressure ? 1000 : 500;
     }
 
     public double getTemperaturePercent() {
-        return currentTemperature / (getMaxTemperate() * 1.0);
+        return currentTemperature / (getMaxTemperature() * 1.0);
     }
 
     public double getFuelLeftPercent() {

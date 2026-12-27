@@ -198,6 +198,14 @@ public class JustEnoughItemsModule extends IntegrationSubmodule implements IModP
         registry.addRecipeCatalyst(MetaTileEntities.LARGE_STEEL_BOILER.getStackForm(), semiFluidMapId);
         registry.addRecipeCatalyst(MetaTileEntities.LARGE_TITANIUM_BOILER.getStackForm(), semiFluidMapId);
         registry.addRecipeCatalyst(MetaTileEntities.LARGE_TUNGSTENSTEEL_BOILER.getStackForm(), semiFluidMapId);
+        
+        String solidMapId = GTValues.MODID + ":" + RecipeMaps.SOLID_BOILER_FUELS.getUnlocalizedName();
+        registry.addRecipeCatalyst(MetaTileEntities.STEAM_BOILER_COAL_BRONZE.getStackForm(), solidMapId);
+        registry.addRecipeCatalyst(MetaTileEntities.STEAM_BOILER_COAL_STEEL.getStackForm(), solidMapId);
+
+        String fluidMapId = GTValues.MODID + ":" + RecipeMaps.FLUID_BOILER_FUELS.getUnlocalizedName();
+        registry.addRecipeCatalyst(MetaTileEntities.STEAM_BOILER_LAVA_BRONZE.getStackForm(), fluidMapId);
+        registry.addRecipeCatalyst(MetaTileEntities.STEAM_BOILER_LAVA_STEEL.getStackForm(), fluidMapId);
 
         List<OreByProduct> oreByproductList = new ArrayList<>();
         for (Material material : GregTechAPI.materialManager.getRegisteredMaterials()) {

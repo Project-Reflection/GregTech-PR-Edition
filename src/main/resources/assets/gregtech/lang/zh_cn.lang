@@ -1,3 +1,4 @@
+#PARSE_ESCAPES
 death.attack.heat=%s被活活煮熟了
 death.attack.frost=%s探索到了低温的奥秘
 death.attack.chemical=%s历经了一场化学事故
@@ -6290,4 +6291,14 @@ gregtech.scanner.forestry.butterfly=§o蝴蝶（已扫描）
 gregtech.scanner.forestry.larvae=§o幼体（已扫描）
 gregtech.scanner.forestry.serum=§o血清（已扫描）
 gregtech.scanner.forestry.caterpillar=§o幼虫（已扫描）
-gregtech.scanner.forestry.pollen=§o花粉（已扫描）
+gregtech.scanner.forestry.pollen=§o花粉（已扫描
+cover.machine_controller.title=机器控制设置
+cover.machine_controller.normal=低电平有效
+cover.machine_controller.inverted=高电平有效
+cover.machine_controller.inverted.description=§e低电平有效§r - 机器需要低于设定电平来启动\n§e高电平有效§r - 机器需要高电平来启动
+cover.machine_controller.redstone=最低红石信号强度: %,d
+recipemap.solid_boiler.name=固体燃料锅炉
+recipemap.fluid_boiler.name=液体燃料锅炉
+gregtech.bus.collapse.error=总线需要安装在机器上
+gregtech.mutation.block_of=%s块
+

@@ -82,27 +82,18 @@ public final class ModHandler {
      * @return the remainder item for a burnt fuel in a boiler
      */
     public static ItemStack getBurningFuelRemainder(ItemStack fuelStack) {
-        float remainderChance;
-        ItemStack remainder;
-        if (OreDictUnifier.hasOreDictionary(fuelStack, "fuelCoke")) {
-            remainder = OreDictUnifier.get(OrePrefix.dust, Materials.Ash);
-            remainderChance = 0.5f;
-        } else {
-            MaterialStack materialStack = OreDictUnifier.getMaterial(fuelStack);
-            if (materialStack == null)
-                return ItemStack.EMPTY;
-            else if (materialStack.material == Materials.Charcoal) {
-                remainder = OreDictUnifier.get(OrePrefix.dust, Materials.Ash);
-                remainderChance = 0.3f;
-            } else if (materialStack.material == Materials.Coal) {
-                remainder = OreDictUnifier.get(OrePrefix.dust, Materials.DarkAsh);
-                remainderChance = 0.35f;
-            } else if (materialStack.material == Materials.Coke) {
-                remainder = OreDictUnifier.get(OrePrefix.dust, Materials.Ash);
-                remainderChance = 0.5f;
-            } else return ItemStack.EMPTY;
+        Recipe fuelRecipe= RecipeMaps.SOLID_BOILER_FUELS.findRecipe(32,Collections.singletonList(fuelStack),Collections.emptyList());
+        if(fuelRecipe == null){
+            return ItemStack.EMPTY;
         }
-        return GTValues.RNG.nextFloat() <= remainderChance ? remainder : ItemStack.EMPTY;
+        Recipe.trimRecipeOutputs(fuelRecipe,RecipeMaps.SOLID_BOILER_FUELS,1,0);
+        if(fuelRecipe.matches(false,Collections.singletonList(fuelStack),Collections.emptyList())){
+            var list=fuelRecipe.getResultItemOutputs(0,0,RecipeMaps.SOLID_BOILER_FUELS);
+            if(!list.isEmpty()){
+                return list.get(0);
+            }
+        }
+        return ItemStack.EMPTY;
     }
 
     /**

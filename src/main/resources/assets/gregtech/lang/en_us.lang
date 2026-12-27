@@ -1,3 +1,4 @@
+#PARSE_ESCAPES
 death.attack.heat=%s was boiled alive
 death.attack.frost=%s explored cryogenics
 death.attack.chemical=%s had a chemical accident
@@ -2326,6 +2327,8 @@ recipemap.rock_breaker.name=Rock Breaker
 recipemap.primitive_blast_furnace.name=Primitive Blast Furnace
 recipemap.coke_oven.name=Coke Oven
 recipemap.research_station.name=Research Station
+recipemap.solid_boiler.name=Solid Fuel Boiler
+recipemap.fluid_boiler.name=Liquid Boiler
 
 gregtech.recipe.category.arc_furnace_recycling=Arc Furnace Recycling
 gregtech.recipe.category.macerator_recycling=Macerator Recycling
